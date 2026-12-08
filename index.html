@@ -26,29 +26,49 @@ a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
 section{padding:96px 0}
+@media(max-width:640px){section{padding:64px 0}}
 .dark{background:var(--navy);color:#fff}
 .white{background:var(--bg2)}
+[id]{scroll-margin-top:76px}
+
+/* type scale: h2 = section title, .h2s = sub-block / half-column title, h3 = card/person/row, .h4 = list title */
 .eyebrow{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:16px}
 .dark .eyebrow{color:var(--sky)}
+.sub{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.dark .sub{color:#9fb4c3}
 h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.12;letter-spacing:-.01em}
 h1{font-size:clamp(38px,5.2vw,66px);color:#fff}
-h2{font-size:clamp(30px,3.6vw,44px);color:var(--navy);margin-bottom:20px}
+h2{font-size:clamp(30px,3.4vw,42px);color:var(--navy);margin-bottom:20px}
 .dark h2{color:#fff}
-h3{font-size:24px;color:var(--navy);margin-bottom:10px}
+h3{font-size:22px;color:var(--navy);margin-bottom:10px}
 .dark h3{color:#fff}
+.h2s{font-size:clamp(26px,2.6vw,34px);margin-bottom:20px}
+.h4{font-size:18px}
 .lead{font-size:clamp(17px,1.5vw,20px);color:var(--muted);max-width:720px}.lead b{color:var(--navy);font-weight:600}
+.lead.hl{color:var(--blue)}
 .dark .lead{color:#c9d8e2}
-.grid{display:grid;gap:28px}
+
+/* spacing scale: 24 / 32 / 48 / 64 / 96 */
+.grid{display:grid;gap:32px}
 .g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
 .g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-.g5{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
-.card{background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:32px}
-.card p{color:var(--muted)}
+.g5{grid-template-columns:repeat(5,1fr)}
+@media(max-width:1000px){.g5{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.g5{grid-template-columns:1fr}}
+.mt{margin-top:48px}
+.grid.wide{gap:64px;align-items:start}
+.subblock{margin-top:80px;padding-top:64px;border-top:1px solid var(--line)}
+.dark .subblock{border-top-color:rgba(255,255,255,.14)}
+
+/* components: boxes (.card .vbox) and ruled items (.item .stat .row) */
+.card{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:48px 32px 32px}
+.card .eyebrow{position:absolute;top:18px;left:32px;margin:0}
+.card p{color:var(--muted);font-size:15px}
 .card.navy{background:var(--navy);border-color:var(--navy);color:#fff}
 .card.navy h3{color:#fff}.card.navy .eyebrow{color:#22a3e6}
 .card.navy p{color:#dbe6ee}.card.navy p b{color:#fff;font-weight:700}
-.band{border-left:4px solid var(--blue);padding:6px 0 6px 22px;margin-top:44px;font-family:var(--serif);font-size:clamp(19px,2vw,24px);color:var(--navy)}
+.band{border-left:4px solid var(--blue);padding:6px 0 6px 22px;margin-top:48px;font-family:var(--serif);font-size:clamp(18px,1.7vw,22px);line-height:1.4;color:var(--navy)}
 .dark .band{border-color:var(--sky);color:#fff}
 .btn{display:inline-block;padding:14px 26px;border-radius:3px;font-weight:600;font-size:15px;transition:background .15s,color .15s}
 .btn-primary{background:var(--blue);color:#fff}
@@ -59,7 +79,7 @@ h3{font-size:24px;color:var(--navy);margin-bottom:10px}
 .dark .btn-ghost:hover,.hero .btn-ghost:hover{background:#fff;color:var(--navy)}
 .btn-sky{background:var(--sky);color:#fff}
 .btn-sky:hover{background:#1587bd}
-.note{font-size:13px;color:var(--muted);margin-top:28px;line-height:1.5}
+.note{font-size:13px;color:var(--muted);margin-top:24px;line-height:1.5}
 .dark .note{color:#9fb4c3}
 
 /* header */
@@ -72,18 +92,10 @@ nav .btn{padding:10px 18px;background:var(--navy);color:#fff}
 nav .btn:hover{background:var(--sky);color:#fff}
 @media(max-width:820px){nav a:not(.btn){display:none}}
 
-.duo{display:grid;grid-template-columns:1fr;gap:72px}
-.duo .col+.col{border-top:1px solid rgba(255,255,255,.14);padding-top:64px}
-@media(min-width:1000px){.duo{grid-template-columns:1fr 1fr;gap:0}.duo .col{padding-right:56px}.duo .col+.col{border-top:0;padding-top:0;padding-right:0;padding-left:56px;border-left:1px solid rgba(255,255,255,.14)}}
-.duo h2{font-size:clamp(28px,2.7vw,36px)}
-.duo .model{margin-top:40px}.duo .model .side{padding:0 16px}.duo .model .side p{font-size:15px}.duo .model .core{padding:26px 22px}.duo .model .core b{font-size:32px}.duo .model .core span{font-size:14px}
-.steps{margin-top:40px}.steps .item{display:flex;gap:18px;align-items:baseline;padding:18px 0;border-top:1px solid rgba(255,255,255,.18)}.steps .item .k{margin:0;min-width:24px}.steps .item b{font-size:20px;margin:0}
-.dark .stat p{color:#c9d8e2}.dark .stat .num,.dark .stat .src{color:var(--sky)}
-[id]{scroll-margin-top:76px}
-
 /* hero */
 .hero{position:relative;min-height:calc(92vh - 76px);display:flex;align-items:center;padding:100px 0 110px;color:#fff;overflow:hidden;
   background:url(img/hero.jpg) center 40%/cover no-repeat var(--navy)}
+@media(max-width:640px){.hero{padding:72px 0 80px}}
 .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(10,31,48,.94) 0%,rgba(10,31,48,.78) 45%,rgba(10,31,48,.35) 100%)}
 .hero:after{content:"";position:absolute;right:-6vw;top:50%;width:min(52vw,640px);aspect-ratio:1.23;transform:translateY(-50%);
   background:url(img/marca.png) center/contain no-repeat;opacity:.1;pointer-events:none}
@@ -101,38 +113,50 @@ nav .btn:hover{background:var(--sky);color:#fff}
 .nums .n:first-child{border-left:0}
 .nums .v{font-family:var(--serif);font-size:clamp(28px,2.4vw,36px);font-weight:500;line-height:1.1;color:#fff;white-space:nowrap}
 .nums .l{font-size:13px;color:#9fb4c3;margin-top:8px;letter-spacing:.02em}
-@media(max-width:860px){.nums .n{border-left:0;border-top:1px solid rgba(255,255,255,.1);padding:26px 0}.nums .n:first-child{border-top:0}}
+.nums .snote{font-size:12px;color:#7f97a8;padding:0 28px 20px;margin-top:-12px}
+@media(max-width:860px){.nums .n{border-left:0;border-top:1px solid rgba(255,255,255,.1);padding:26px 0}.nums .n:first-child{border-top:0}.nums .snote{padding:0 0 20px;margin-top:4px}}
 
 /* rows */
-.rows{border-top:1px solid var(--line);margin-top:40px}
+.rows{border-top:1px solid var(--line);margin-top:48px}
 .row{display:grid;grid-template-columns:280px 1fr;gap:24px;padding:26px 0;border-bottom:1px solid var(--line)}
-.row b{font-family:var(--serif);font-weight:500;color:var(--navy);font-size:22px}
+.rows.narrow .row{grid-template-columns:200px 1fr}
+.row b{font-family:var(--serif);font-weight:500;color:var(--navy);font-size:20px}
 .row p{color:var(--muted)}
 .dark .rows,.dark .row{border-color:rgba(255,255,255,.14)}
 .dark .row b{color:#fff}
 .dark .row p{color:#c9d8e2}
-@media(max-width:640px){.row{grid-template-columns:1fr;gap:6px}}
+@media(max-width:640px){.row,.rows.narrow .row{grid-template-columns:1fr;gap:6px}}
 
 /* numbered items */
 .item{border-top:1px solid var(--line);padding-top:22px}
 .dark .item{border-top-color:rgba(255,255,255,.18)}
 .item .k{font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--blue);margin-bottom:12px}
 .dark .item .k{color:var(--sky)}
-.item b{font-family:var(--serif);font-weight:500;font-size:22px;display:block;color:var(--navy);margin-bottom:8px}
+.item b{font-family:var(--serif);font-weight:500;font-size:20px;display:block;color:var(--navy);margin-bottom:8px}
 .dark .item b{color:#fff}
 .item p{color:var(--muted);font-size:15px}
 .dark .item p{color:#c9d8e2}
 
-/* model */
-.model{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-top:52px}
-.model .side{padding:0 32px}
-.model .side:first-child{padding-left:0;text-align:right}
-.model .side:last-child{padding-right:0}
-.model .side p{color:#c9d8e2;font-size:17px}
-.model .core{background:var(--blue);padding:40px 48px;text-align:center;position:relative;border-radius:4px}
-.model .core b{display:block;font-family:var(--serif);font-size:46px;font-weight:500;letter-spacing:.06em;margin-bottom:8px}
-.model .core span{font-size:15px;color:#e3eef5;max-width:280px;display:block}
-.model .core:before,.model .core:after{content:"";position:absolute;top:50%;width:32px;height:1px;background:var(--sky)}
+/* como atuamos: block header + two columns */
+.duo{display:grid;grid-template-columns:1fr;gap:64px;margin-top:48px}
+.duo .col+.col{border-top:1px solid rgba(255,255,255,.14);padding-top:56px}
+@media(min-width:1000px){.duo{grid-template-columns:7fr 5fr;gap:0}.duo .col{padding-right:56px}.duo .col+.col{border-top:0;padding-top:0;padding-right:0;padding-left:56px;border-left:1px solid rgba(255,255,255,.14)}}
+.duo .lead{font-size:16px}
+.duo .band{font-size:17px;margin-top:32px;border-left-width:3px;padding-left:16px}
+.steps{margin-top:32px}
+.steps .item{display:flex;gap:18px;align-items:baseline;padding:18px 0;border-top:1px solid rgba(255,255,255,.18)}
+.steps .item .k{margin:0;min-width:24px}
+.steps .item b{font-size:18px;margin:0}
+
+/* model Empresa – GENTE – Capital */
+.model{display:grid;grid-template-columns:1fr 200px 1fr;column-gap:24px;align-items:center}
+.model .side p{color:#c9d8e2;font-size:14px;line-height:1.45}
+.model .side h3{font-size:20px;margin-bottom:6px}
+.model .side:first-child{text-align:right}
+.model .core{background:var(--blue);padding:22px 18px;text-align:center;position:relative;border-radius:4px}
+.model .core b{display:block;font-family:var(--serif);font-size:26px;font-weight:500;letter-spacing:.08em;margin-bottom:6px}
+.model .core span{font-size:13px;line-height:1.4;color:#e3eef5;display:block}
+.model .core:before,.model .core:after{content:"";position:absolute;top:50%;width:16px;height:1px;background:var(--sky)}
 .model .core:before{right:100%}.model .core:after{left:100%}
 @media(max-width:760px){.model{grid-template-columns:1fr;gap:26px}.model .side,.model .side:first-child{padding:0;text-align:left}.model .core:before,.model .core:after{display:none}}
 
@@ -140,39 +164,47 @@ nav .btn:hover{background:var(--sky);color:#fff}
 ul.clean{list-style:none}
 ul.clean li{padding:7px 0 7px 22px;position:relative;color:var(--muted);font-size:16px}
 ul.clean li:before{content:"";position:absolute;left:0;top:16px;width:8px;height:1px;background:var(--blue)}
+.dark ul.clean li{color:#c9d8e2}
+.dark ul.clean li:before{background:var(--sky)}
 
 /* stats */
+.stat{border-top:1px solid var(--line);padding-top:22px}
+.dark .stat{border-top-color:rgba(255,255,255,.18)}
 .stat .eyebrow{min-height:34px}
-.stat .num{font-family:var(--serif);font-size:clamp(46px,5vw,64px);font-weight:500;color:var(--blue);line-height:1;margin:6px 0 18px}
-.stat p{color:var(--muted)}
-.stat .src{font-size:12px;color:var(--blue);margin-top:14px;font-weight:600;letter-spacing:.04em}
+.stat .num{font-family:var(--serif);font-size:clamp(48px,5vw,64px);font-weight:500;color:var(--blue);line-height:1;margin:4px 0 14px}
+.stat p{color:var(--muted);font-size:15px}
+.stat .src{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-top:14px;font-weight:600}
+.dark .stat p{color:#c9d8e2}.dark .stat .num,.dark .stat .src{color:var(--sky)}
 
 /* value box */
-.vbox{padding:36px;border-radius:4px;background:var(--navy);color:#fff}
-.vbox .big{font-family:var(--serif);font-size:clamp(56px,7vw,88px);font-weight:500;line-height:1;letter-spacing:-.02em;color:var(--sky)}
-.vbox .sub{font-size:18px;margin-top:8px;color:#fff}
+.vbox{padding:32px;border-radius:4px;background:var(--navy);color:#fff}
+.vbox .big{font-family:var(--serif);font-size:clamp(48px,5vw,64px);font-weight:500;line-height:1;letter-spacing:-.02em;color:var(--sky)}
+.vbox .sub{font-size:18px;margin-top:8px;color:#fff;letter-spacing:0;text-transform:none;font-weight:400}
 .vbox p{margin-top:18px;color:#c9d8e2}
 
 /* team */
+.people{gap:40px}
 .person img{width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:22px;filter:saturate(.9)}
-.person .name{font-family:var(--serif);font-size:24px;font-weight:500;color:var(--navy)}
-.person .role{color:var(--muted);font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin:4px 0 12px}
+.person .name{font-family:var(--serif);font-size:22px;font-weight:500;color:var(--navy)}
+.person .role{color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:4px 0 12px}
 .person .tag{color:var(--blue);font-weight:600;margin-bottom:10px}
 .person p{color:var(--muted);font-size:15px}
 .person a.li{display:inline-flex;align-items:center;gap:8px;margin-top:14px;color:var(--blue);font-weight:600;font-size:14px}.person a.li:hover{text-decoration:underline}.li-ico{width:20px;height:20px;flex:none}
 
 /* contact */
-.contact .card{background:var(--navy2);border-color:#1f4260;padding:40px}
-.contact .card h3{color:#fff;font-size:30px;margin:10px 0 14px}
+.contact .card{background:var(--navy2);border-color:#1f4260}
+.contact .card h3{color:#fff;font-size:26px;margin:0 0 14px}
 .contact .card p{color:#c9d8e2;margin-bottom:28px}
 
-footer{background:var(--navy3);color:#8fa6b7;padding:56px 0 36px;font-size:14px}
+footer{background:var(--navy3);color:#8fa6b7;padding:64px 0 32px;font-size:14px}
 footer .top{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.1)}
 footer img{height:40px;width:auto;margin-bottom:18px}
 footer .addr{line-height:1.7}
 footer .addr a{color:#fff}
-footer .legal{font-size:12px;line-height:1.6;color:#6f8799;padding-top:28px}
-footer .legal a{color:#9fb4c3}
+footer .fnav{display:flex;flex-wrap:wrap;gap:8px 24px;align-self:end}
+footer .fnav a{color:#c9d8e2}footer .fnav a:hover{color:#fff}
+footer .legal{font-size:13px;line-height:1.6;color:#8fa6b7;padding-top:28px}
+footer .legal a{color:#c9d8e2}
 @media(max-width:640px){footer .top{grid-template-columns:1fr}}
 </style>
 </head>
@@ -199,8 +231,8 @@ footer .legal a{color:#9fb4c3}
     <h1>O potencial está na empresa.<br>A transformação começa nas pessoas.</h1>
     <p class="lead">Conectamos empresas com potencial de crescimento ao time executivo capaz de realizá-lo. Time, governança e capital para executar a próxima etapa.</p>
     <div class="cta">
-      <a class="btn btn-primary" href="#contato">Apresente sua empresa</a>
-      <a class="btn btn-ghost" href="#contato">Sou investidor</a>
+      <a class="btn btn-primary" href="#fundadores">Apresente sua empresa</a>
+      <a class="btn btn-ghost" href="#investidores">Sou investidor</a>
     </div>
     <div class="tags">Empresas reais <span>|</span> Gestão de alto impacto <span>|</span> Capital por operação</div>
   </div>
@@ -210,9 +242,10 @@ footer .legal a{color:#9fb4c3}
   <div class="wrap grid g4">
     <div class="n"><div class="v">R$&nbsp;50–300&nbsp;mi</div><div class="l">Receita anual das empresas-alvo</div></div>
     <div class="n"><div class="v">Controle</div><div class="l">Aquisição integral ou participação de controle</div></div>
-    <div class="n"><div class="v">3x–5x</div><div class="l">Ambição de valor da empresa em 5 anos*</div></div>
     <div class="n"><div class="v">Deal driven</div><div class="l">Investidores reunidos a cada oportunidade</div></div>
+    <div class="n"><div class="v">3x–5x*</div><div class="l">Ambição de valor da empresa em 5 anos</div></div>
   </div>
+  <div class="wrap"><p class="snote">*Ambição a validar em cada empresa; não é promessa de resultado ou retorno ao investidor.</p></div>
 </section>
 
 <section id="tese">
@@ -220,7 +253,7 @@ footer .legal a{color:#9fb4c3}
     <p class="eyebrow">Quem somos</p>
     <h2>Quando o potencial supera<br>a capacidade de execução.</h2>
     <p class="lead">A People Capital investe em empresas que já provaram seu negócio e cujo crescimento está limitado pela estrutura atual de liderança, gestão e governança. Reunimos, para cada operação, três elementos: a empresa com potencial identificado, o time executivo capaz de realizá-lo e o capital para executar o plano. <b>Formamos o time que o desafio da empresa exige: mandato claro e experiência comprovada em condições similares.</b></p>
-    <div class="grid g3" style="margin-top:48px">
+    <div class="grid g3 mt">
       <div class="card navy">
         <p class="eyebrow">Nossa principal tese</p>
         <h3>Liderança e governança</h3>
@@ -235,17 +268,43 @@ footer .legal a{color:#9fb4c3}
         <p>Dificuldade para desenvolver produtos, canais e novos mercados.</p>
       </div>
     </div>
-    <div class="band">Time, governança e capital para executar a próxima etapa.</div>
+
+    <div class="subblock" id="agora">
+      <p class="eyebrow">Por que agora</p>
+      <h3 class="h2s">A sucessão abre espaço para novas lideranças<br>e uma nova etapa de crescimento.</h3>
+      <div class="grid g3 mt">
+        <div class="stat">
+          <p class="eyebrow">A troca de comando já está no horizonte</p>
+          <div class="num">40%</div>
+          <p>das empresas familiares pesquisadas passam ou devem passar por uma troca de liderança em até dez anos.</p>
+          <div class="src">Deloitte Private • Global • 2026</div>
+        </div>
+        <div class="stat">
+          <p class="eyebrow">Poucos têm um sucessor preparado</p>
+          <div class="num">16,1%</div>
+          <p>dos CEOs ouvidos no Brasil afirmam ter alguém preparado para assumir o comando.</p>
+          <div class="src">GPTW/EXEC • Brasil • 2026</div>
+        </div>
+        <div class="stat">
+          <p class="eyebrow">A próxima liderança pode vir de fora da família</p>
+          <div class="num">13% → 26%</div>
+          <p>A presença de CEOs de fora da família deve dobrar após a sucessão, segundo as empresas pesquisadas.</p>
+          <div class="src">Deloitte Private • Global • 2026</div>
+        </div>
+      </div>
+      <p class="note">Deloitte: 1.587 empresas, 35 países, receita ≥ US$ 100 milhões. GPTW/EXEC: mais de 220 CEOs. Universos distintos; não estimam empresas à venda nem o recorte de receita de R$ 50–300 milhões.</p>
+    </div>
   </div>
 </section>
 
 <section id="modelo" class="dark">
   <div class="wrap">
+    <p class="eyebrow">Como atuamos</p>
+    <h2>O capital viabiliza.<br>O time realiza.</h2>
+    <p class="lead">Formamos o time executivo que o desafio da empresa exige.</p>
     <div class="duo">
       <div class="col">
-        <p class="eyebrow">Como atuamos</p>
-        <h2>O capital viabiliza.<br>O time realiza.</h2>
-        <p class="lead">Formamos o time executivo que o desafio da empresa exige.</p>
+        <p class="sub">Empresa · Gente · Capital</p>
         <div class="model">
           <div class="side">
             <h3>Empresa</h3>
@@ -260,11 +319,10 @@ footer .legal a{color:#9fb4c3}
             <p>Investidores reunidos para cada oportunidade.</p>
           </div>
         </div>
-        <div class="band">Plano de Value Creation com time dedicado e sólida experiência no mandato específico de cada oportunidade.</div>
       </div>
       <div class="col" id="processo">
-        <p class="eyebrow">Deal driven</p>
-        <h2>Primeiro a oportunidade,<br>depois o investimento.</h2>
+        <p class="sub">Deal driven</p>
+        <h3 class="h2s">Primeiro a oportunidade,<br>depois o investimento.</h3>
         <p class="lead">Empresa identificada + mandato de transformação + time executivo proposto.</p>
         <div class="steps">
           <div class="item"><div class="k">01</div><b>Selecionar a oportunidade</b></div>
@@ -283,50 +341,17 @@ footer .legal a{color:#9fb4c3}
     <p class="eyebrow">Mandatos</p>
     <h2>Cada desafio pede um time diferente.</h2>
     <p class="lead">O momento da empresa define o mandato. As competências são reunidas para executá-lo.</p>
-    <div class="grid g5" style="margin-top:48px">
+    <div class="grid g5 mt">
       <div class="item"><div class="k">01</div><b>Profissionalização</b><p>Organizar processos, indicadores e rituais de gestão.</p></div>
       <div class="item"><div class="k">02</div><b>Racionalização</b><p>Rever custos, portfólio e alocação de recursos.</p></div>
       <div class="item"><div class="k">03</div><b>Turnaround</b><p>Recuperar caixa e desempenho operacional.</p></div>
       <div class="item"><div class="k">04</div><b>Reposicionamento</b><p>Redefinir produtos, mercados e proposta de valor.</p></div>
       <div class="item"><div class="k">05</div><b>Crescimento</b><p>Expandir receita, distribuição e capacidade.</p></div>
     </div>
-
-    <div class="grid g2" style="margin-top:96px;gap:60px">
-      <div>
-        <p class="eyebrow">Criação de valor</p>
-        <h2 style="font-size:clamp(26px,3vw,36px)">Melhorar o negócio atual. Construir novas fontes de criação de valor.</h2>
-        <div class="grid g2" style="margin-top:28px;gap:24px">
-          <div>
-            <h3 style="font-size:19px">Fortalecer o negócio atual</h3>
-            <ul class="clean"><li>Ampliar margem e produtividade.</li><li>Liberar caixa e capacidade.</li><li>Resolver passivos e gargalos.</li></ul>
-          </div>
-          <div>
-            <h3 style="font-size:19px">Construir crescimento rentável</h3>
-            <ul class="clean"><li>Desenvolver produtos e serviços.</li><li>Expandir canais e mercados.</li><li>Aplicar tecnologia e IA ao core.</li><li>Avaliar aquisições complementares.</li></ul>
-          </div>
-        </div>
-      </div>
-      <div>
-        <p class="eyebrow">Tecnologia e IA</p>
-        <h2 style="font-size:clamp(26px,3vw,36px)">Tecnologia e IA fazem parte da nossa tese de transformação.</h2>
-        <div class="grid g2" style="margin-top:28px;gap:24px">
-          <div>
-            <h3 style="font-size:19px">Eficiência</h3>
-            <ul class="clean"><li>Automatizar processos.</li><li>Reduzir retrabalho e custos.</li><li>Melhorar decisões com dados.</li></ul>
-          </div>
-          <div>
-            <h3 style="font-size:19px">Core business</h3>
-            <ul class="clean"><li>Desenvolver produtos e serviços.</li><li>Ampliar canais e receitas.</li><li>Melhorar a experiência do cliente.</li></ul>
-          </div>
-        </div>
-        <p class="note">Impacto econômico avaliado por iniciativa.</p>
-      </div>
-    </div>
   </div>
 </section>
 
-
-<section class="dark">
+<section id="oportunidade" class="dark">
   <div class="wrap">
     <p class="eyebrow">Foco: receita anual de R$ 50–300 milhões</p>
     <h2>Como reconhecemos<br>uma oportunidade de transformação.</h2>
@@ -339,22 +364,22 @@ footer .legal a{color:#9fb4c3}
   </div>
 </section>
 
-<section class="white">
-  <div class="wrap grid g2" style="gap:60px;align-items:start">
+<section id="governanca">
+  <div class="wrap grid g2 wide">
     <div>
       <p class="eyebrow">Governança</p>
-      <h2>Transformar exige autoridade para tomar decisões.</h2>
-      <p class="lead" style="color:var(--blue)">Aquisição integral ou participação de controle.</p>
-      <div class="rows">
-        <div class="row" style="grid-template-columns:200px 1fr"><b>Conselho</b><p>Direcionamento, capital e acompanhamento.</p></div>
-        <div class="row" style="grid-template-columns:200px 1fr"><b>Executivos</b><p>Mandato, autonomia, metas e prestação de contas.</p></div>
-        <div class="row" style="grid-template-columns:200px 1fr"><b>Família fundadora</b><p>Papel e transição de responsabilidades acordados.</p></div>
+      <h2 class="h2s">Transformar exige autoridade para tomar decisões.</h2>
+      <p class="lead hl">Aquisição integral ou participação de controle.</p>
+      <div class="rows narrow">
+        <div class="row"><b>Conselho</b><p>Direcionamento, capital e acompanhamento.</p></div>
+        <div class="row"><b>Executivos</b><p>Mandato, autonomia, metas e prestação de contas.</p></div>
+        <div class="row"><b>Família fundadora</b><p>Papel e transição de responsabilidades acordados.</p></div>
       </div>
-      <p class="note">Quando permanece na sociedade, a família fundadora passa a ser minoritária.</p>
+      <div class="band">Quando permanece na sociedade, a família fundadora passa a ser minoritária.</div>
     </div>
     <div>
-      <p class="eyebrow">Ambição e disciplina</p>
-      <h2>Ambição e disciplina para gerar valor.</h2>
+      <p class="eyebrow">Ambição</p>
+      <h2 class="h2s">Ambição e disciplina para gerar valor.</h2>
       <div class="vbox">
         <div class="big">3x–5x</div>
         <div class="sub">em valor da empresa em 5 anos</div>
@@ -365,31 +390,31 @@ footer .legal a{color:#9fb4c3}
   </div>
 </section>
 
-<section class="dark">
+<section id="valor" class="dark">
   <div class="wrap">
-    <p class="eyebrow">Por que agora</p>
-    <h2>A sucessão abre espaço para novas lideranças<br>e uma nova etapa de crescimento.</h2>
-    <div class="grid g3" style="margin-top:48px">
-      <div class="stat">
-        <p class="eyebrow">A troca de comando já está no horizonte</p>
-        <div class="num">40%</div>
-        <p>das empresas familiares pesquisadas passam ou devem passar por uma troca de liderança em até dez anos.</p>
-        <div class="src">DELOITTE PRIVATE • GLOBAL • 2026</div>
+    <p class="eyebrow">Criação de valor</p>
+    <h2>Melhorar o negócio atual.<br>Construir novas fontes de criação de valor.</h2>
+    <p class="lead">Plano de Value Creation com time dedicado e sólida experiência no mandato específico de cada oportunidade.</p>
+    <div class="grid g4 mt">
+      <div>
+        <h3 class="h4">Fortalecer o negócio atual</h3>
+        <ul class="clean"><li>Ampliar margem e produtividade.</li><li>Liberar caixa e capacidade.</li><li>Resolver passivos e gargalos.</li></ul>
       </div>
-      <div class="stat">
-        <p class="eyebrow">Poucos têm um sucessor preparado</p>
-        <div class="num">16,1%</div>
-        <p>dos CEOs ouvidos no Brasil afirmam ter alguém preparado para assumir o comando.</p>
-        <div class="src">GPTW/EXEC • BRASIL • 2026</div>
+      <div>
+        <h3 class="h4">Construir crescimento rentável</h3>
+        <ul class="clean"><li>Desenvolver produtos e serviços.</li><li>Expandir canais e mercados.</li><li>Avaliar aquisições complementares.</li></ul>
       </div>
-      <div class="stat">
-        <p class="eyebrow">A próxima liderança pode vir de fora da família</p>
-        <div class="num">13% → 26%</div>
-        <p>A presença de CEOs de fora da família deve dobrar após a sucessão, segundo as empresas pesquisadas.</p>
-        <div class="src">DELOITTE PRIVATE • GLOBAL • 2026</div>
+      <div>
+        <h3 class="h4">Tecnologia e IA · Eficiência</h3>
+        <ul class="clean"><li>Automatizar processos.</li><li>Reduzir retrabalho e custos.</li><li>Melhorar decisões com dados.</li></ul>
+      </div>
+      <div>
+        <h3 class="h4">Tecnologia e IA · Core business</h3>
+        <ul class="clean"><li>Desenvolver produtos e serviços.</li><li>Ampliar canais e receitas.</li><li>Melhorar a experiência do cliente.</li></ul>
       </div>
     </div>
-    <p class="note">Deloitte: 1.587 empresas, 35 países, receita ≥ US$ 100 milhões. GPTW/EXEC: mais de 220 CEOs. Universos distintos; não estimam empresas à venda nem o recorte de receita de R$ 50–300 milhões.</p>
+    <div class="band">Tecnologia e IA fazem parte da nossa tese de transformação.</div>
+    <p class="note">Impacto econômico avaliado por iniciativa.</p>
   </div>
 </section>
 
@@ -397,7 +422,7 @@ footer .legal a{color:#9fb4c3}
   <div class="wrap">
     <p class="eyebrow">Time</p>
     <h2>Liderança para transformar potencial em valor.</h2>
-    <div class="grid g3" style="margin-top:48px;gap:40px">
+    <div class="grid g3 people mt">
       <div class="person">
         <img src="img/guto.png" alt="Guto Polycarpo">
         <div class="name">Guto Polycarpo</div>
@@ -429,18 +454,18 @@ footer .legal a{color:#9fb4c3}
 <section id="contato" class="dark contact">
   <div class="wrap">
     <h2>Vamos construir<br>a próxima oportunidade.</h2>
-    <div class="grid g2" style="margin-top:48px">
-      <div class="card">
+    <div class="grid g2 mt">
+      <div class="card" id="fundadores">
         <p class="eyebrow">Fundadores e famílias</p>
         <h3>Apresente sua empresa.</h3>
         <p>Vamos conhecer o negócio e discutir o time e a estrutura para essa etapa.</p>
-        <a class="btn btn-sky" href="mailto:contato@peoplecapital.com.br?subject=Apresenta%C3%A7%C3%A3o%20de%20empresa">Apresentar minha empresa</a>
+        <a class="btn btn-sky" href="mailto:contato@peoplecapital.com.br?subject=Apresenta%C3%A7%C3%A3o%20de%20empresa">Apresente sua empresa</a>
       </div>
-      <div class="card">
+      <div class="card" id="investidores">
         <p class="eyebrow">Investidores</p>
         <h3>Invista com clareza. Conte com quem executa.</h3>
         <p>Conheça cada oportunidade com a empresa identificada, o mandato de transformação definido e o time executivo proposto.</p>
-        <a class="btn btn-ghost" href="mailto:contato@peoplecapital.com.br?subject=Interesse%20como%20investidor">Falar com a People Capital</a>
+        <a class="btn btn-ghost" href="mailto:contato@peoplecapital.com.br?subject=Interesse%20como%20investidor">Sou investidor</a>
       </div>
     </div>
   </div>
@@ -455,9 +480,7 @@ footer .legal a{color:#9fb4c3}
         <img src="img/logo-dark.png" alt="People Capital">
         <div class="addr">Rua Visconde de Pirajá, 407, sala 205<br>Ipanema, Rio de Janeiro, RJ<br><a href="mailto:contato@peoplecapital.com.br">contato@peoplecapital.com.br</a></div>
       </div>
-      <div class="addr" style="align-self:end">
-        <a href="#tese">Quem somos</a> &nbsp;·&nbsp; <a href="#modelo">Como atuamos</a> &nbsp;·&nbsp; <a href="#mandatos">Mandatos</a> &nbsp;·&nbsp; <a href="#time">Time</a> &nbsp;·&nbsp; <a href="#contato">Contato</a>
-      </div>
+      <nav class="fnav"><a href="#tese">Quem somos</a><a href="#modelo">Como atuamos</a><a href="#mandatos">Mandatos</a><a href="#time">Time</a><a href="#contato">Contato</a></nav>
     </div>
     <div class="legal">
       Este site tem caráter exclusivamente institucional e não constitui oferta pública de valores mobiliários, recomendação de investimento nem promessa de resultado. Cada operação é estruturada e apresentada individualmente a investidores. A ambição de valor indicada é validada caso a caso.<br><br>
